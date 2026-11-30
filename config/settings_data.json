@@ -228,12 +228,13 @@
         "blocks": {
           "newsletter_wwPQcx": {
             "type": "newsletter",
+            "disabled": true,
             "settings": {
               "show_only_on_index": true,
               "show_only_for_visitors": false,
               "show_only_once": false,
               "title": "Black Friday Alert!",
-              "content": "<p>BLACK FRIDAY: OUR PICKS ARE IN</p><p>Our Black Friday picks are already lined up. Have a look now and get your wishlist ready.</p><p>Prices drop at midnight: up to 30% off from Friday, 27 November 2026, 00:00 CET. Available while stocks last.</p>",
+              "content": "<p><strong>Black Friday is ON! 🖤</strong>&nbsp;<br/>Your discount shows up as soon as you add a product to your basket.</p>",
               "show_newsletter": false,
               "apparition_delay": 2
             }
