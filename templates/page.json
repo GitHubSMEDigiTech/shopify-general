@@ -15,9 +15,10 @@
     },
     "newsletter_46bYgM": {
       "type": "newsletter",
+      "disabled": true,
       "settings": {
         "title": "",
-        "content": "<p>Inserisci il tuo indirizzo email per restare aggiornato su tutte le novità del Sony Music Store e per ricevere subito il 10% di sconto sul prossimo ordine! </p>",
+        "content": "<p>Inserisci il tuo indirizzo email per restare aggiornato su tutte le novità del Sony Music Store e per ricevere subito il 10% di sconto sul prossimo ordine!&nbsp;</p>",
         "background": "#ffffff",
         "text": "#000000"
       }
