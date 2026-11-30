@@ -665,26 +665,6 @@
         "link_url": ""
       }
     },
-    "rich_text_khzwtU": {
-      "type": "rich-text",
-      "settings": {
-        "marign_top": 50,
-        "marign_bottom": 0,
-        "text_width": "regular",
-        "title": "Iscriviti alla Newsletter",
-        "h_one": true,
-        "content": "<p>Iscriviti alla <strong>Newsletter </strong>di Sony Music Store per scoprire i nuovi prodotti e usufruire di vantaggi speciali. Inoltre, ricevi subito il 10% di <strong>sconto </strong>sul prossimo ordine.&nbsp;</p>",
-        "button_text": "",
-        "button_link": "shopify://collections/all",
-        "bg_color": "#c5161c",
-        "text_color": "#ffffff",
-        "bt_bg_color": "#ffffff",
-        "bt_text_color": "#000000",
-        "center_text": false,
-        "padding_top": 30,
-        "padding_bottom": 30
-      }
-    },
     "newsletter_sme_popup_9K3hq4": {
       "type": "newsletter-sme-popup",
       "disabled": true,
@@ -707,6 +687,42 @@
         "bg_image": "shopify://shop_images/banner-newsletter-h2quadri-1280x213-1.jpg",
         "text": "#000000",
         "image": "shopify://shop_images/Txt-Iscriviti-alla-Newsletter.png"
+      }
+    },
+    "slideshow_WKiVEe": {
+      "type": "slideshow",
+      "blocks": {
+        "image_kbVHp8": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/orizzontale.jpg",
+            "mobile_image": "shopify://shop_images/3000x3000_f5a619ec-6e1a-4c97-b267-d417e01680c3.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 30,
+            "text_color": "#ffffff",
+            "title": "",
+            "content": "",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "button_text": "Button",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_kbVHp8"
+      ],
+      "name": "Slideshow",
+      "settings": {
+        "edge_to_edge": true,
+        "section_size": "small",
+        "mobile_section_size": "",
+        "carousel_effect": "slide",
+        "autoplay": true,
+        "show_arrows": false,
+        "show_dots": false,
+        "cycle_speed": 5
       }
     },
     "newsletter_sme_96dtxz": {
@@ -767,8 +783,8 @@
     "promotion_list_wAJLbg",
     "newsletter_TmNANi",
     "featured_collection_gNFLGM",
-    "rich_text_khzwtU",
     "newsletter_sme_popup_9K3hq4",
+    "slideshow_WKiVEe",
     "newsletter_sme_96dtxz",
     "rich_text_zKVnLa"
   ]
