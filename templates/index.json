@@ -713,7 +713,7 @@
       "type": "newsletter-sme",
       "settings": {
         "marign_top": 0,
-        "marign_bottom": 50,
+        "marign_bottom": 30,
         "title": "Newsletter",
         "content": "",
         "ae_segment_id": "2097936",
@@ -723,8 +723,7 @@
         "ae_form": "427238",
         "ae_form_html": "<div data-validation=\"Enter a valid email address\">\n\t<input class=\"form-control\" id=\"field_email_address\" name=\"field_email_address\" type=\"text\" placeholder=\"Email\">\n</div>\n<input type=\"checkbox\" name=\"privacy\" id=\"form-field-privacy\" required=\"required\" aria-required=\"true\">\n\t\t\t\t<label for=\"form-field-privacy\" style=\"display: inline-block; font-size: 0.7rem\">Ho letto e accetto la <a href=\"/policies/privacy-policy\" target=\"_blank\"> Privacy Policy</a></label>\n<input type=\"hidden\" class=\"mailing-list-id\" id=\"mailing-list-id[0]\" name=\"mailing-list-id[0]\" value=\"a0S0800000tmwlyEAA\">",
         "btn_txt": "Iscriviti",
-        "background": "#ffffff",
-        "bg_image": "shopify://shop_images/banner-newsletter-h2quadri-1280x213-1.jpg",
+        "background": "#000000",
         "text": "#ffffff",
         "image": "shopify://shop_images/Txt-Iscriviti-alla-Newsletter.png"
       }
