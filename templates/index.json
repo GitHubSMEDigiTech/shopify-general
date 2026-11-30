@@ -56,6 +56,7 @@
       "blocks": {
         "banner_k9hD9W": {
           "type": "banner",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/IOM_BlackFriday_Banner_2160x720_Brand-Tape_Logos-XL_hell.jpg",
             "bg_color": "#eeeeee",
