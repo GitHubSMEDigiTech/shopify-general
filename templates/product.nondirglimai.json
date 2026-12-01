@@ -24,7 +24,7 @@
         "text_FYDwhT": {
           "type": "text",
           "settings": {
-            "content": "<h6>Consegna a 3,50€ in tutta Italia&nbsp;<br/><strong>Consegna gratuita per ordini sopra i 70€ - </strong>Reso gratuito entro 14 giorni</h6>"
+            "content": "<h6>Consegna a 3,50€ in tutta Italia&nbsp;<br/><strong>Consegna gratuita per ordini sopra i 70€&nbsp;</strong></h6>"
           }
         },
         "text_GE8g7C": {
@@ -62,7 +62,7 @@
             "position_y": 87,
             "font_size": 3.5,
             "font": "assistant_n4",
-            "color": "#D7B072",
+            "color": "#d7b072",
             "preview_text": "Il tuo testo"
           }
         },
