@@ -56,7 +56,7 @@
             "label": "Testo personalizzato",
             "placeholder": "",
             "max_length": 30,
-            "required": false,
+            "required": true,
             "target": "first",
             "position_x": 38,
             "position_y": 96,
