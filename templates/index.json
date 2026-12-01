@@ -179,6 +179,23 @@
             "link": "shopify://collections/replay-pinguini-tattici-nucleari"
           }
         },
+        "image_qLWTcg": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/2160x720_c4f2bee3-8f89-4465-b04a-513a01de57f9.jpg",
+            "mobile_image": "shopify://shop_images/750x1100_c62b0dc1-61d5-4714-9ce4-bacd6fafe27c.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 30,
+            "text_color": "#ffffff",
+            "title": "",
+            "content": "",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "button_text": "",
+            "link": "shopify://collections/felice-si-ma-tutto-sbagliato-marco-mengoni"
+          }
+        },
         "image_FU9RMN": {
           "type": "image",
           "settings": {
@@ -314,29 +331,13 @@
             "button_text": "",
             "link": "shopify://collections/il-fiore-del-futuro-cosmo"
           }
-        },
-        "image_qLWTcg": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/2160x720_c4f2bee3-8f89-4465-b04a-513a01de57f9.jpg",
-            "mobile_image": "shopify://shop_images/750x1100_c62b0dc1-61d5-4714-9ce4-bacd6fafe27c.jpg",
-            "show_overlay": false,
-            "overlay_opacity": 30,
-            "text_color": "#ffffff",
-            "title": "",
-            "content": "",
-            "content_position": "middle_center",
-            "button_background": "#ffffff",
-            "button_text_color": "#000000",
-            "button_text": "",
-            "link": "shopify://collections/felice-si-ma-tutto-sbagliato-marco-mengoni"
-          }
         }
       },
       "block_order": [
         "image_4T4yhV",
         "image_9kfgaA",
         "image_XHmBAC",
+        "image_qLWTcg",
         "image_FU9RMN",
         "image_FV8WFP",
         "image_G3f6rF",
@@ -344,8 +345,7 @@
         "image_rUmJpg",
         "image_hhc4xB",
         "image_kNcaX3",
-        "image_x98LVH",
-        "image_qLWTcg"
+        "image_x98LVH"
       ],
       "settings": {
         "edge_to_edge": false,
