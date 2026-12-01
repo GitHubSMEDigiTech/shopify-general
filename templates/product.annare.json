@@ -58,11 +58,11 @@
             "max_length": 30,
             "required": false,
             "target": "first",
-            "position_x": 63,
-            "position_y": 5,
+            "position_x": 75,
+            "position_y": 95,
             "font_size": 4,
             "font": "assistant_n4",
-            "color": "#516A77",
+            "color": "#000000",
             "preview_text": "Il tuo testo"
           }
         },
