@@ -59,10 +59,10 @@
             "required": false,
             "target": "first",
             "position_x": 75,
-            "position_y": 95,
-            "font_size": 4,
+            "position_y": 87,
+            "font_size": 3.5,
             "font": "assistant_n4",
-            "color": "#000000",
+            "color": "#D7B072",
             "preview_text": "Il tuo testo"
           }
         },
