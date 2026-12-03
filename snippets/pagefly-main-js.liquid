@@ -87,6 +87,7 @@
     window.__pagefly_analytics_settings__={
       acceptNewTracking: true,
       enableTrackingRevenue: {{shop.metafields.pagefly.enableTrackingRevenue | default: false}},
+      salesTrackingOff: {% if shop.metafields.pagefly.salesTrackingOff.value == true %}true{% else %}false{% endif %},
       sessionTimeout: {{ shop.metafields.pagefly.sessionTimeout | default: 30 }},
       timezoneOffset: {{ shop.metafields.pagefly.timezoneOffset | default: 0 }}
     };
