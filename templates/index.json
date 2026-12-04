@@ -164,10 +164,9 @@
         },
         "image_XHmBAC": {
           "type": "image",
-          "disabled": true,
           "settings": {
-            "image": "shopify://shop_images/2160x720_9574e49c-f024-4066-9285-b3be92f24e98.jpg",
-            "mobile_image": "shopify://shop_images/750x1100_c3a76b47-6bce-4180-ba62-39e2600d7e60.jpg",
+            "image": "shopify://shop_images/2160x720_92f5578d-050f-4b6d-ab77-378a182146cd.jpg",
+            "mobile_image": "shopify://shop_images/750x1100_1e000d08-2d88-439d-864d-af19199f7860.jpg",
             "show_overlay": false,
             "overlay_opacity": 30,
             "text_color": "#ffffff",
