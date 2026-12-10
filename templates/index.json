@@ -56,7 +56,6 @@
       "blocks": {
         "banner_k9hD9W": {
           "type": "banner",
-          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/514f1b2f-94ae-4477-95d8-ff6d74057f13.png",
             "bg_color": "#eeeeee",
@@ -64,11 +63,11 @@
             "cover_effect": "glow",
             "cover_color": "#ffffff",
             "title": "DREAM THEATER",
-            "head_color": "#FFFFFF",
+            "head_color": "#ffffff",
             "subtitle": "Living The Dream: Live In Santiago",
-            "subhead_color": "#FFFFFF",
+            "subhead_color": "#ffffff",
             "content": "Limited Edition! \nDeluxe transp. red-black marbled 4LP Edition & 2 art prints",
-            "content_color": "#FFFFFF",
+            "content_color": "#ffffff",
             "show_preorder_banner": true,
             "preorder_bar_color": "#ffffff",
             "show_preorder": true,
