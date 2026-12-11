@@ -182,8 +182,8 @@
         "image_qLWTcg": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/2160x720_c4f2bee3-8f89-4465-b04a-513a01de57f9.jpg",
-            "mobile_image": "shopify://shop_images/750x1100_c62b0dc1-61d5-4714-9ce4-bacd6fafe27c.jpg",
+            "image": "shopify://shop_images/2160x720_d0d43b92-032f-4cd2-809e-e88b88c77881.jpg",
+            "mobile_image": "shopify://shop_images/750x1100_ec3b87ea-459d-4098-835a-26b3e10e1926.jpg",
             "show_overlay": false,
             "overlay_opacity": 30,
             "text_color": "#ffffff",
