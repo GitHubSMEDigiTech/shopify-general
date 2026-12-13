@@ -607,5 +607,11 @@
         "on_its_way_description": "La Merce è pronta per la spedizione"
       }
     }
+  },
+  "locksmith": {
+    "forms": {
+      "submit_button_text": "Continue",
+      "loading_text": "One moment..."
+    }
   }
 }
