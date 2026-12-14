@@ -19,6 +19,9 @@ always visible.
 {%- assign downcase_title = menu.title | downcase | strip -%}
 
 {%- for mega_menu in mega_menus -%}
+  {%- comment %}<locksmith:79ba>{% endcomment -%}
+    {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: mega_menu, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
+  {%- comment %}</locksmith:79ba>{% endcomment -%}
   {%- assign mega_menu_setting_downcase = mega_menu | downcase | strip -%}
 
   {%- if mega_menu_setting_downcase == downcase_title -%}
@@ -36,10 +39,16 @@ always visible.
     {%- endif -%}
 
     {%- for link in menu.links -%}
+      {%- comment %}<locksmith:731d>{% endcomment -%}
+        {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: link, subject_parent: menu, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
+      {%- comment %}</locksmith:731d>{% endcomment -%}
       {%- assign is_mega_menu = false -%}
       {%- assign downcase_title = link.title | downcase | strip -%}
 
       {%- for mega_menu in mega_menus -%}
+        {%- comment %}<locksmith:eda5>{% endcomment -%}
+          {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: mega_menu, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
+        {%- comment %}</locksmith:eda5>{% endcomment -%}
         {%- assign mega_menu_setting_downcase = mega_menu | downcase | strip -%}
 
         {%- if mega_menu_setting_downcase == downcase_title -%}
@@ -62,6 +71,9 @@ always visible.
               {%- render 'icon', icon: 'nav-triangle-left' -%}
 
               {%- for sub_link in link.links -%}
+                {%- comment %}<locksmith:d3c1>{% endcomment -%}
+                  {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: sub_link, subject_parent: link, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
+                {%- comment %}</locksmith:d3c1>{% endcomment -%}
                 <li class="nav-dropdown__item">
                   {%- if sub_link.links.size == 0 -%}
                     <a href="{{ sub_link.url }}" class="nav-dropdown__link link" data-type="menuitem">{{ sub_link.title }}</a>
@@ -74,6 +86,9 @@ always visible.
                       {%- render 'icon', icon: 'nav-triangle-left' -%}
 
                       {%- for sub_sub_link in sub_link.links -%}
+                        {%- comment %}<locksmith:117a>{% endcomment -%}
+                          {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: sub_sub_link, subject_parent: sub_link, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
+                        {%- comment %}</locksmith:117a>{% endcomment -%}
                         <li class="nav-dropdown__item">
                           <a href="{{ sub_sub_link.url }}" class="nav-dropdown__link link" data-type="menuitem">{{ sub_sub_link.title }}</a>
                         </li>
