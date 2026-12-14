@@ -9,6 +9,9 @@
 {%- paginate collection.products by per_page -%}
   <div data-page-products data-total-pages="{{ paginate.pages }}" data-current-page="{{ paginate.current_page }}">
     {%- for product in collection.products -%}
+      {%- comment %}<locksmith:f13c>{% endcomment -%}
+        {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: product, subject_parent: collection, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
+      {%- comment %}</locksmith:f13c>{% endcomment -%}
       <div class="featured-collections-list__product" role="listitem" data-product-item>
         {%- render 'product-item', product: product, show_add_to_cart: section.settings.show_quick_buy, show_quick_inventory: section.settings.show_quick_inventory -%}
       </div>

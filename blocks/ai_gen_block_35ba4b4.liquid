@@ -258,6 +258,9 @@
       </div>
       <div class="ai-merch-editorial-{{ ai_gen_id }}__grid">
         {% for merch_product in merch_collection.products limit: 4 %}
+          {%- comment %}<locksmith:298f>{% endcomment -%}
+            {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: merch_product, subject_parent: merch_collection, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
+          {%- comment %}</locksmith:298f>{% endcomment -%}
           <a class="ai-merch-editorial-{{ ai_gen_id }}__product-link" href="{{ merch_product.url }}">
             <div class="ai-merch-editorial-{{ ai_gen_id }}__product-media">
               {% if merch_product.featured_image != blank %}
