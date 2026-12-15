@@ -50,18 +50,12 @@
       {%- if mega_menu.links.size > 0 -%}
         {%- capture mega_menu_columns -%}
           {%- for link in mega_menu.links -%}
-            {%- comment %}<locksmith:dbbe>{% endcomment -%}
-              {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: link, subject_parent: mega_menu, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
-            {%- comment %}</locksmith:dbbe>{% endcomment -%}
             <div class="mega-menu__column">
               <a href="{{ link.url }}" class="mega-menu__title heading">{{ link.title }}</a>
 
               {%- if link.links.size > 0 -%}
                 <ul class="mega-menu__linklist" role="list">
                   {%- for sub_link in link.links -%}
-                    {%- comment %}<locksmith:5813>{% endcomment -%}
-                      {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: sub_link, subject_parent: link, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
-                    {%- comment %}</locksmith:5813>{% endcomment -%}
                     <li class="mega-menu__item">
                       <a href="{{ sub_link.url }}" class="mega-menu__link link">{{ sub_link.title }}</a>
                     </li>

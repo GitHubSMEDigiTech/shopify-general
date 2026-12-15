@@ -29,9 +29,6 @@
                 {%- assign id = parsed_term | split: 'id:' | last | times: 1 -%}
 
                 {%- for product in search.results -%}
-                  {%- comment %}<locksmith:ebfe>{% endcomment -%}
-                    {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: product, subject_parent: search, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
-                  {%- comment %}</locksmith:ebfe>{% endcomment -%}
                   {%- if product.id == id -%}
                     {%- render 'product-item', product: product, grid_classes: '1/4--lap 1/5--desk 1/6--wide', show_add_to_cart: section.settings.show_quick_buy -%}
                     {%- break -%}

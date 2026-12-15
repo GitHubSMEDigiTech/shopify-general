@@ -7,16 +7,10 @@
     <div class="mobile-menu__panel">
       <div class="mobile-menu__section">
         <ul class="mobile-menu__nav" data-type="menu" role="list">
-          {%- comment %}<locksmith:d2e2>{% endcomment -%}
-            {%- assign locksmith_a89e_forloop__size = 0 %}{%- for link in menu.links -%}{% capture var %}{% render 'locksmith-variables', scope: 'subject', subject: link, subject_parent: menu, variable: 'transparent' %}{% endcapture %}{% if var == 'true' %}{% assign locksmith_a89e_forloop__size = locksmith_a89e_forloop__size | plus: 1 %}{% endif %}{% endfor %}{% assign locksmith_a89e_forloop__index = nil -%}
-          {%- comment %}</locksmith:d2e2>{% endcomment -%}
           {%- for link in menu.links -%}
-            {%- comment %}<locksmith:d0f9>{% endcomment -%}
-              {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: link, subject_parent: menu, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% if locksmith_a89e_forloop__index == nil %}{% assign locksmith_a89e_forloop__index = 1 %}{% assign locksmith_a89e_forloop__index0 = 0 %}{% else %}{% assign locksmith_a89e_forloop__index = locksmith_a89e_forloop__index | plus: 1 %}{% assign locksmith_a89e_forloop__index0 = locksmith_a89e_forloop__index0 | plus: 1 %}{% endif %}{% if locksmith_a89e_forloop__index == 1 %}{% assign locksmith_a89e_forloop__first = true %}{% else %}{% assign locksmith_a89e_forloop__first = false %}{% endif %}{% if locksmith_a89e_forloop__index == locksmith_a89e_forloop__size %}{% assign locksmith_a89e_forloop__last = true %}{% else %}{% assign locksmith_a89e_forloop__last = false %}{% endif %}{% assign locksmith_a89e_forloop__rindex = locksmith_a89e_forloop__size | minus: locksmith_a89e_forloop__index | minus: 1 %}{% assign locksmith_a89e_forloop__rindex0 = locksmith_a89e_forloop__size | minus: locksmith_a89e_forloop__index0 | minus: 1 %}{% else %}{% continue %}{% endif -%}
-            {%- comment %}</locksmith:d0f9>{% endcomment -%}
             <li class="mobile-menu__nav-item">
               {%- if link.links != blank -%}
-                {%- capture panel_id -%}mobile-panel-{{ locksmith_a89e_forloop__index0 }}{%- endcapture -%}
+                {%- capture panel_id -%}mobile-panel-{{ forloop.index0 }}{%- endcapture -%}
 
                 <button class="mobile-menu__nav-link" data-type="menuitem" aria-haspopup="true" aria-expanded="false" aria-controls="{{ panel_id }}" data-action="open-panel">
                   {{- link.title -}} {%- render 'icon', icon: 'arrow-right' -%}
@@ -62,15 +56,9 @@
 
     {%- comment -%}We now need to loop again (for the second level) to create the nested panel{%- endcomment -%}
 
-    {%- comment %}<locksmith:5a58>{% endcomment -%}
-      {%- assign locksmith_43eb_forloop__size = 0 %}{%- for link in menu.links -%}{% capture var %}{% render 'locksmith-variables', scope: 'subject', subject: link, subject_parent: menu, variable: 'transparent' %}{% endcapture %}{% if var == 'true' %}{% assign locksmith_43eb_forloop__size = locksmith_43eb_forloop__size | plus: 1 %}{% endif %}{% endfor %}{% assign locksmith_43eb_forloop__index = nil -%}
-    {%- comment %}</locksmith:5a58>{% endcomment -%}
     {%- for link in menu.links -%}
-      {%- comment %}<locksmith:8e8d>{% endcomment -%}
-        {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: link, subject_parent: menu, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% if locksmith_43eb_forloop__index == nil %}{% assign locksmith_43eb_forloop__index = 1 %}{% assign locksmith_43eb_forloop__index0 = 0 %}{% else %}{% assign locksmith_43eb_forloop__index = locksmith_43eb_forloop__index | plus: 1 %}{% assign locksmith_43eb_forloop__index0 = locksmith_43eb_forloop__index0 | plus: 1 %}{% endif %}{% if locksmith_43eb_forloop__index == 1 %}{% assign locksmith_43eb_forloop__first = true %}{% else %}{% assign locksmith_43eb_forloop__first = false %}{% endif %}{% if locksmith_43eb_forloop__index == locksmith_43eb_forloop__size %}{% assign locksmith_43eb_forloop__last = true %}{% else %}{% assign locksmith_43eb_forloop__last = false %}{% endif %}{% assign locksmith_43eb_forloop__rindex = locksmith_43eb_forloop__size | minus: locksmith_43eb_forloop__index | minus: 1 %}{% assign locksmith_43eb_forloop__rindex0 = locksmith_43eb_forloop__size | minus: locksmith_43eb_forloop__index0 | minus: 1 %}{% else %}{% continue %}{% endif -%}
-      {%- comment %}</locksmith:8e8d>{% endcomment -%}
       {%- if link.links != blank -%}
-        {%- capture panel_id -%}mobile-panel-{{ locksmith_43eb_forloop__index0 }}{%- endcapture -%}
+        {%- capture panel_id -%}mobile-panel-{{ forloop.index0 }}{%- endcapture -%}
 
         <div id="{{ panel_id }}" class="mobile-menu__panel is-nested">
           <div class="mobile-menu__section is-sticky">
@@ -82,9 +70,6 @@
             {%- assign downcase_title = link.title | downcase | strip -%}
 
             {%- for mega_menu in mega_menus -%}
-              {%- comment %}<locksmith:d83a>{% endcomment -%}
-                {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: mega_menu, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
-              {%- comment %}</locksmith:d83a>{% endcomment -%}
               {%- assign mega_menu_setting_downcase = mega_menu | downcase | strip -%}
 
               {%- if mega_menu_setting_downcase == downcase_title -%}
@@ -96,9 +81,6 @@
             {%- if is_mega_menu -%}
               <div class="mobile-menu__nav-list">
                 {%- for sub_link in link.links -%}
-                  {%- comment %}<locksmith:5375>{% endcomment -%}
-                    {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: sub_link, subject_parent: link, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
-                  {%- comment %}</locksmith:5375>{% endcomment -%}
                   {%- capture mobile_list_id -%}mobile-list-{% increment mobile_list %}{%- endcapture -%}
 
                   <div class="mobile-menu__nav-list-item">
@@ -113,9 +95,6 @@
                         <div class="mobile-menu__nav-collapsible-content">
                           <ul class="mobile-menu__nav" data-type="menu" role="list">
                             {%- for sub_sub_link in sub_link.links -%}
-                              {%- comment %}<locksmith:ace0>{% endcomment -%}
-                                {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: sub_sub_link, subject_parent: sub_link, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
-                              {%- comment %}</locksmith:ace0>{% endcomment -%}
                               <li class="mobile-menu__nav-item">
                                 <a href="{{ sub_sub_link.url }}" class="mobile-menu__nav-link" data-type="menuitem">{{ sub_sub_link.title }}</a>
                               </li>
@@ -196,16 +175,10 @@
                   <a href="{{ link.url }}" class="mobile-menu__nav-link text--strong">{{ link.title }}</a>
                 </li>
 
-                {%- comment %}<locksmith:2297>{% endcomment -%}
-                  {%- assign locksmith_5dfb_forloop__size = 0 %}{%- for sub_link in link.links -%}{% capture var %}{% render 'locksmith-variables', scope: 'subject', subject: sub_link, subject_parent: link, variable: 'transparent' %}{% endcapture %}{% if var == 'true' %}{% assign locksmith_5dfb_forloop__size = locksmith_5dfb_forloop__size | plus: 1 %}{% endif %}{% endfor %}{% assign locksmith_5dfb_forloop__index = nil -%}
-                {%- comment %}</locksmith:2297>{% endcomment -%}
                 {%- for sub_link in link.links -%}
-                  {%- comment %}<locksmith:3813>{% endcomment -%}
-                    {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: sub_link, subject_parent: link, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% if locksmith_5dfb_forloop__index == nil %}{% assign locksmith_5dfb_forloop__index = 1 %}{% assign locksmith_5dfb_forloop__index0 = 0 %}{% else %}{% assign locksmith_5dfb_forloop__index = locksmith_5dfb_forloop__index | plus: 1 %}{% assign locksmith_5dfb_forloop__index0 = locksmith_5dfb_forloop__index0 | plus: 1 %}{% endif %}{% if locksmith_5dfb_forloop__index == 1 %}{% assign locksmith_5dfb_forloop__first = true %}{% else %}{% assign locksmith_5dfb_forloop__first = false %}{% endif %}{% if locksmith_5dfb_forloop__index == locksmith_5dfb_forloop__size %}{% assign locksmith_5dfb_forloop__last = true %}{% else %}{% assign locksmith_5dfb_forloop__last = false %}{% endif %}{% assign locksmith_5dfb_forloop__rindex = locksmith_5dfb_forloop__size | minus: locksmith_5dfb_forloop__index | minus: 1 %}{% assign locksmith_5dfb_forloop__rindex0 = locksmith_5dfb_forloop__size | minus: locksmith_5dfb_forloop__index0 | minus: 1 %}{% else %}{% continue %}{% endif -%}
-                  {%- comment %}</locksmith:3813>{% endcomment -%}
                   <li class="mobile-menu__nav-item">
                     {%- if sub_link.links != blank -%}
-                      {%- capture panel_id -%}mobile-panel-{{ forloop.parentloop.index0 }}-{{ locksmith_5dfb_forloop__index0 }}{%- endcapture -%}
+                      {%- capture panel_id -%}mobile-panel-{{ forloop.parentloop.index0 }}-{{ forloop.index0 }}{%- endcapture -%}
 
                       <button class="mobile-menu__nav-link" data-type="menuitem" aria-haspopup="true" aria-expanded="false" aria-controls="{{ panel_id }}" data-action="open-panel">
                         {{- sub_link.title -}} {%- render 'icon', icon: 'arrow-right' -%}
@@ -224,26 +197,14 @@
 
     {%- comment -%}Finally we need to do the same to create the third level menus{%- endcomment -%}
 
-    {%- comment %}<locksmith:900a>{% endcomment -%}
-      {%- assign locksmith_25ce_forloop__size = 0 %}{%- for link in menu.links -%}{% capture var %}{% render 'locksmith-variables', scope: 'subject', subject: link, subject_parent: menu, variable: 'transparent' %}{% endcapture %}{% if var == 'true' %}{% assign locksmith_25ce_forloop__size = locksmith_25ce_forloop__size | plus: 1 %}{% endif %}{% endfor %}{% assign locksmith_25ce_forloop__index = nil -%}
-    {%- comment %}</locksmith:900a>{% endcomment -%}
     {%- for link in menu.links -%}
-      {%- comment %}<locksmith:7895>{% endcomment -%}
-        {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: link, subject_parent: menu, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% if locksmith_25ce_forloop__index == nil %}{% assign locksmith_25ce_forloop__index = 1 %}{% assign locksmith_25ce_forloop__index0 = 0 %}{% else %}{% assign locksmith_25ce_forloop__index = locksmith_25ce_forloop__index | plus: 1 %}{% assign locksmith_25ce_forloop__index0 = locksmith_25ce_forloop__index0 | plus: 1 %}{% endif %}{% if locksmith_25ce_forloop__index == 1 %}{% assign locksmith_25ce_forloop__first = true %}{% else %}{% assign locksmith_25ce_forloop__first = false %}{% endif %}{% if locksmith_25ce_forloop__index == locksmith_25ce_forloop__size %}{% assign locksmith_25ce_forloop__last = true %}{% else %}{% assign locksmith_25ce_forloop__last = false %}{% endif %}{% assign locksmith_25ce_forloop__rindex = locksmith_25ce_forloop__size | minus: locksmith_25ce_forloop__index | minus: 1 %}{% assign locksmith_25ce_forloop__rindex0 = locksmith_25ce_forloop__size | minus: locksmith_25ce_forloop__index0 | minus: 1 %}{% else %}{% continue %}{% endif -%}
-      {%- comment %}</locksmith:7895>{% endcomment -%}
       {%- if link.links != blank -%}
         {%- assign downcase_title = link.title | downcase -%}
 
         {%- unless mega_menus contains downcase_title -%}
-          {%- comment %}<locksmith:7c67>{% endcomment -%}
-            {%- assign locksmith_7fc7_forloop__size = 0 %}{%- for sub_link in link.links -%}{% capture var %}{% render 'locksmith-variables', scope: 'subject', subject: sub_link, subject_parent: link, variable: 'transparent' %}{% endcapture %}{% if var == 'true' %}{% assign locksmith_7fc7_forloop__size = locksmith_7fc7_forloop__size | plus: 1 %}{% endif %}{% endfor %}{% assign locksmith_7fc7_forloop__index = nil -%}
-          {%- comment %}</locksmith:7c67>{% endcomment -%}
           {%- for sub_link in link.links -%}
-            {%- comment %}<locksmith:73f3>{% endcomment -%}
-              {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: sub_link, subject_parent: link, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% if locksmith_7fc7_forloop__index == nil %}{% assign locksmith_7fc7_forloop__index = 1 %}{% assign locksmith_7fc7_forloop__index0 = 0 %}{% else %}{% assign locksmith_7fc7_forloop__index = locksmith_7fc7_forloop__index | plus: 1 %}{% assign locksmith_7fc7_forloop__index0 = locksmith_7fc7_forloop__index0 | plus: 1 %}{% endif %}{% if locksmith_7fc7_forloop__index == 1 %}{% assign locksmith_7fc7_forloop__first = true %}{% else %}{% assign locksmith_7fc7_forloop__first = false %}{% endif %}{% if locksmith_7fc7_forloop__index == locksmith_7fc7_forloop__size %}{% assign locksmith_7fc7_forloop__last = true %}{% else %}{% assign locksmith_7fc7_forloop__last = false %}{% endif %}{% assign locksmith_7fc7_forloop__rindex = locksmith_7fc7_forloop__size | minus: locksmith_7fc7_forloop__index | minus: 1 %}{% assign locksmith_7fc7_forloop__rindex0 = locksmith_7fc7_forloop__size | minus: locksmith_7fc7_forloop__index0 | minus: 1 %}{% else %}{% continue %}{% endif -%}
-            {%- comment %}</locksmith:73f3>{% endcomment -%}
             {%- if sub_link.links != blank -%}
-              {%- capture panel_id -%}mobile-panel-{{ forloop.parentloop.index0 }}-{{ locksmith_7fc7_forloop__index0 }}{%- endcapture -%}
+              {%- capture panel_id -%}mobile-panel-{{ forloop.parentloop.index0 }}-{{ forloop.index0 }}{%- endcapture -%}
 
               <div id="{{ panel_id }}" class="mobile-menu__panel is-nested">
                 <div class="mobile-menu__section is-sticky">
@@ -257,9 +218,6 @@
                     </li>
 
                     {%- for sub_sub_link in sub_link.links -%}
-                      {%- comment %}<locksmith:6f75>{% endcomment -%}
-                        {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: sub_sub_link, subject_parent: sub_link, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
-                      {%- comment %}</locksmith:6f75>{% endcomment -%}
                       <li class="mobile-menu__nav-item">
                         <a href="{{ sub_sub_link.url }}" class="mobile-menu__nav-link" data-type="menuitem">{{ sub_sub_link.title }}</a>
                       </li>
