@@ -31,9 +31,6 @@
 
 {%- assign has_products = false -%}
 {%- for linked_collection in linked_collections -%}
-  {%- comment %}<locksmith:4d10>{% endcomment -%}
-    {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: linked_collection, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
-  {%- comment %}</locksmith:4d10>{% endcomment -%}
   {%- if linked_collection.products_count > 0 -%}
     {%- assign has_products = true -%}
     {%- break -%}
@@ -55,17 +52,11 @@
       <nav class="featured-collections-list__nav" aria-label="{{ section.settings.anchor_nav_label | escape }}" data-anchor-nav>
         <div class="container featured-collections-list__nav-container">
           <div class="featured-collections-list__nav-inner">
-            {%- comment %}<locksmith:034a>{% endcomment -%}
-              {%- assign locksmith_9125_forloop__size = 0 %}{%- for linked_collection in linked_collections -%}{% capture var %}{% render 'locksmith-variables', scope: 'subject', subject: linked_collection, variable: 'transparent' %}{% endcapture %}{% if var == 'true' %}{% assign locksmith_9125_forloop__size = locksmith_9125_forloop__size | plus: 1 %}{% endif %}{% endfor %}{% assign locksmith_9125_forloop__index = nil -%}
-            {%- comment %}</locksmith:034a>{% endcomment -%}
             {%- for linked_collection in linked_collections -%}
-              {%- comment %}<locksmith:e8ca>{% endcomment -%}
-                {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: linked_collection, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% if locksmith_9125_forloop__index == nil %}{% assign locksmith_9125_forloop__index = 1 %}{% assign locksmith_9125_forloop__index0 = 0 %}{% else %}{% assign locksmith_9125_forloop__index = locksmith_9125_forloop__index | plus: 1 %}{% assign locksmith_9125_forloop__index0 = locksmith_9125_forloop__index0 | plus: 1 %}{% endif %}{% if locksmith_9125_forloop__index == 1 %}{% assign locksmith_9125_forloop__first = true %}{% else %}{% assign locksmith_9125_forloop__first = false %}{% endif %}{% if locksmith_9125_forloop__index == locksmith_9125_forloop__size %}{% assign locksmith_9125_forloop__last = true %}{% else %}{% assign locksmith_9125_forloop__last = false %}{% endif %}{% assign locksmith_9125_forloop__rindex = locksmith_9125_forloop__size | minus: locksmith_9125_forloop__index | minus: 1 %}{% assign locksmith_9125_forloop__rindex0 = locksmith_9125_forloop__size | minus: locksmith_9125_forloop__index0 | minus: 1 %}{% else %}{% continue %}{% endif -%}
-              {%- comment %}</locksmith:e8ca>{% endcomment -%}
               {%- if linked_collection.products_count == 0 -%}
                 {%- continue -%}
               {%- endif -%}
-              {%- assign anchor_id = section.id | append: '-' | append: locksmith_9125_forloop__index | append: '-' | append: linked_collection.handle -%}
+              {%- assign anchor_id = section.id | append: '-' | append: forloop.index | append: '-' | append: linked_collection.handle -%}
               <a
                 class="featured-collections-list__nav-link button button--small button--ternary"
                 href="#{{ anchor_id }}"
@@ -79,17 +70,11 @@
     {%- endif -%}
 
     <div class="container">
-      {%- comment %}<locksmith:edf8>{% endcomment -%}
-        {%- assign locksmith_6461_forloop__size = 0 %}{%- for linked_collection in linked_collections -%}{% capture var %}{% render 'locksmith-variables', scope: 'subject', subject: linked_collection, variable: 'transparent' %}{% endcapture %}{% if var == 'true' %}{% assign locksmith_6461_forloop__size = locksmith_6461_forloop__size | plus: 1 %}{% endif %}{% endfor %}{% assign locksmith_6461_forloop__index = nil -%}
-      {%- comment %}</locksmith:edf8>{% endcomment -%}
       {%- for linked_collection in linked_collections -%}
-        {%- comment %}<locksmith:a70c>{% endcomment -%}
-          {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: linked_collection, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% if locksmith_6461_forloop__index == nil %}{% assign locksmith_6461_forloop__index = 1 %}{% assign locksmith_6461_forloop__index0 = 0 %}{% else %}{% assign locksmith_6461_forloop__index = locksmith_6461_forloop__index | plus: 1 %}{% assign locksmith_6461_forloop__index0 = locksmith_6461_forloop__index0 | plus: 1 %}{% endif %}{% if locksmith_6461_forloop__index == 1 %}{% assign locksmith_6461_forloop__first = true %}{% else %}{% assign locksmith_6461_forloop__first = false %}{% endif %}{% if locksmith_6461_forloop__index == locksmith_6461_forloop__size %}{% assign locksmith_6461_forloop__last = true %}{% else %}{% assign locksmith_6461_forloop__last = false %}{% endif %}{% assign locksmith_6461_forloop__rindex = locksmith_6461_forloop__size | minus: locksmith_6461_forloop__index | minus: 1 %}{% assign locksmith_6461_forloop__rindex0 = locksmith_6461_forloop__size | minus: locksmith_6461_forloop__index0 | minus: 1 %}{% else %}{% continue %}{% endif -%}
-        {%- comment %}</locksmith:a70c>{% endcomment -%}
         {%- if linked_collection.products_count == 0 -%}
           {%- continue -%}
         {%- endif -%}
-        {%- assign anchor_id = section.id | append: '-' | append: locksmith_6461_forloop__index | append: '-' | append: linked_collection.handle -%}
+        {%- assign anchor_id = section.id | append: '-' | append: forloop.index | append: '-' | append: linked_collection.handle -%}
         <div class="featured-collections-list__group" id="{{ anchor_id }}" data-group>
           {%- if section.settings.show_blurred_background and linked_collection.image != blank -%}
             <div class="featured-collections-list__group-background" style="background-image: url('{{ linked_collection.image | image_url: width: 1600 }}');" aria-hidden="true"></div>
@@ -123,14 +108,8 @@
                 data-per-page="{{ products_per_page }}"
                 data-collection-url="{{ linked_collection.url }}"
               >
-                {%- comment %}<locksmith:4567>{% endcomment -%}
-                  {%- assign locksmith_1d2b_forloop__size = 0 %}{%- for product in linked_collection.products limit: products_limit -%}{% capture var %}{% render 'locksmith-variables', scope: 'subject', subject: product, subject_parent: linked_collection, variable: 'transparent' %}{% endcapture %}{% if var == 'true' %}{% assign locksmith_1d2b_forloop__size = locksmith_1d2b_forloop__size | plus: 1 %}{% endif %}{% endfor %}{% assign locksmith_1d2b_forloop__index = nil -%}
-                {%- comment %}</locksmith:4567>{% endcomment -%}
                 {%- for product in linked_collection.products limit: products_limit -%}
-                  {%- comment %}<locksmith:18e0>{% endcomment -%}
-                    {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: product, subject_parent: linked_collection, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% if locksmith_1d2b_forloop__index == nil %}{% assign locksmith_1d2b_forloop__index = 1 %}{% assign locksmith_1d2b_forloop__index0 = 0 %}{% else %}{% assign locksmith_1d2b_forloop__index = locksmith_1d2b_forloop__index | plus: 1 %}{% assign locksmith_1d2b_forloop__index0 = locksmith_1d2b_forloop__index0 | plus: 1 %}{% endif %}{% if locksmith_1d2b_forloop__index == 1 %}{% assign locksmith_1d2b_forloop__first = true %}{% else %}{% assign locksmith_1d2b_forloop__first = false %}{% endif %}{% if locksmith_1d2b_forloop__index == locksmith_1d2b_forloop__size %}{% assign locksmith_1d2b_forloop__last = true %}{% else %}{% assign locksmith_1d2b_forloop__last = false %}{% endif %}{% assign locksmith_1d2b_forloop__rindex = locksmith_1d2b_forloop__size | minus: locksmith_1d2b_forloop__index | minus: 1 %}{% assign locksmith_1d2b_forloop__rindex0 = locksmith_1d2b_forloop__size | minus: locksmith_1d2b_forloop__index0 | minus: 1 %}{% else %}{% continue %}{% endif -%}
-                  {%- comment %}</locksmith:18e0>{% endcomment -%}
-                  {%- assign product_page = locksmith_1d2b_forloop__index0 | divided_by: products_per_page | plus: 1 -%}
+                  {%- assign product_page = forloop.index0 | divided_by: products_per_page | plus: 1 -%}
                   <div class="featured-collections-list__product" role="listitem" data-product-item data-page="{{ product_page }}"{% if product_page > 1 %} hidden{% endif %}>
                     {%- render 'product-item', product: product, show_add_to_cart: section.settings.show_quick_buy, show_quick_inventory: section.settings.show_quick_inventory -%}
                   </div>

@@ -126,9 +126,6 @@
 
                 <ul class="collection__filter-linklist" role="list">
                   {%- for link in quick_links_menu.links -%}
-                    {%- comment %}<locksmith:ca3b>{% endcomment -%}
-                      {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: link, subject_parent: quick_links_menu, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
-                    {%- comment %}</locksmith:ca3b>{% endcomment -%}
                     <li>
                       {%- if link.links.size > 0 -%}
                         {%- capture link_id -%}filter-{% increment link_id %}{%- endcapture -%}
@@ -140,9 +137,6 @@
                         <div id="{{ link_id }}" class="collection__filter-collapsible" {% if link.active or link.child_active %}aria-hidden="false" style="height: auto;"{% else %}aria-hidden="true"{% endif %}>
                           <ul class="collection__filter-linklist" role="list">
                             {%- for sub_link in link.links -%}
-                              {%- comment %}<locksmith:0bd7>{% endcomment -%}
-                                {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: sub_link, subject_parent: link, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
-                              {%- comment %}</locksmith:0bd7>{% endcomment -%}
                               <li>
                                 {%- if sub_link.links.size > 0 -%}
                                   {%- capture link_id -%}filter-{% increment link_id %}{%- endcapture -%}
@@ -154,9 +148,6 @@
                                   <div id="{{ link_id }}" class="collection__filter-collapsible" {% if sub_link.active or sub_link.child_active %}aria-hidden="false" style="height: auto;"{% else %}aria-hidden="true"{% endif %}>
                                     <ul class="collection__filter-linklist" role="list">
                                       {%- for sub_sub_link in sub_link.links -%}
-                                        {%- comment %}<locksmith:1222>{% endcomment -%}
-                                          {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: sub_sub_link, subject_parent: sub_link, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
-                                        {%- comment %}</locksmith:1222>{% endcomment -%}
                                         <li>
                                           <a href="{{ sub_sub_link.url }}" class="collection__filter-link link link--primary {% if sub_sub_link.active %}is-active{% endif %}">{{ sub_sub_link.title }} {% if sub_sub_link.type == 'collection_link' and section.settings.quick_links_show_products_count %}({{ sub_sub_link.object.products_count }}){% endif %}</a>
                                         </li>
@@ -573,9 +564,6 @@
 
                     <div id="product-list" class="product-list product-list--collection {% if has_filters %}product-list--with-sidebar{% endif %}" data-next-url="{{ paginate.next.url }}">
                       {%- for product in collection.products -%}
-                        {%- comment %}<locksmith:2dd4>{% endcomment -%}
-                          {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: product, subject_parent: collection, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
-                        {%- comment %}</locksmith:2dd4>{% endcomment -%}
                         {%- render 'product-item', product: product, list: show_as_list, grid_classes: grid_classes, section: section -%}
                       {%- endfor -%}
                     </div>
@@ -631,9 +619,6 @@
                 <div id="{{ link_id }}" class="collection__filter-collapsible" aria-hidden="true">
                   <ul class="collection__filter-linklist" role="list">
                     {%- for link in quick_links_menu.links -%}
-                      {%- comment %}<locksmith:869a>{% endcomment -%}
-                        {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: link, subject_parent: quick_links_menu, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
-                      {%- comment %}</locksmith:869a>{% endcomment -%}
                       <li>
                         {%- if link.links.size > 0 -%}
                           {%- capture link_id -%}filter-{% increment link_id %}{%- endcapture -%}
@@ -645,9 +630,6 @@
                           <div id="{{ link_id }}" class="collection__filter-collapsible" aria-hidden="true">
                             <ul class="collection__filter-linklist" role="list">
                               {%- for sub_link in link.links -%}
-                                {%- comment %}<locksmith:495c>{% endcomment -%}
-                                  {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: sub_link, subject_parent: link, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
-                                {%- comment %}</locksmith:495c>{% endcomment -%}
                                 <li>
                                   {%- if sub_link.links.size > 0 -%}
                                     {%- capture link_id -%}filter-{% increment link_id %}{%- endcapture -%}
@@ -659,9 +641,6 @@
                                     <div id="{{ link_id }}" class="collection__filter-collapsible" {% if sub_link.active or sub_link.child_active %}aria-hidden="false" style="height: auto; overflow: visible"{% else %}aria-hidden="true"{% endif %}>
                                       <ul class="collection__filter-linklist" role="list">
                                         {%- for sub_sub_link in sub_link.links -%}
-                                          {%- comment %}<locksmith:e670>{% endcomment -%}
-                                            {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: sub_sub_link, subject_parent: sub_link, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
-                                          {%- comment %}</locksmith:e670>{% endcomment -%}
                                           <li>
                                             <a href="{{ sub_sub_link.url }}" class="collection__filter-link link link--primary {% if sub_sub_link.active %}is-active{% endif %}">{{ sub_sub_link.title }} {% if sub_sub_link.type == 'collection_link' and section.settings.quick_links_show_products_count %}({{ sub_sub_link.object.products_count }}){% endif %}</a>
                                           </li>

@@ -13,16 +13,10 @@
     <div class="scroller">
       <div class="scroller__inner">
         <div class="collection-list">
-          {%- comment %}<locksmith:7d2d>{% endcomment -%}
-            {%- assign locksmith_b785_forloop__size = 0 %}{%- for block in section.blocks -%}{% capture var %}{% render 'locksmith-variables', scope: 'subject', subject: block.settings.collection, subject_parent: section, variable: 'transparent' %}{% endcapture %}{% if var == 'true' %}{% assign locksmith_b785_forloop__size = locksmith_b785_forloop__size | plus: 1 %}{% endif %}{% endfor %}{% assign locksmith_b785_forloop__index = nil -%}
-          {%- comment %}</locksmith:7d2d>{% endcomment -%}
           {%- for block in section.blocks -%}
-            {%- comment %}<locksmith:8eba>{% endcomment -%}
-              {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: block.settings.collection, subject_parent: section, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% if locksmith_b785_forloop__index == nil %}{% assign locksmith_b785_forloop__index = 1 %}{% assign locksmith_b785_forloop__index0 = 0 %}{% else %}{% assign locksmith_b785_forloop__index = locksmith_b785_forloop__index | plus: 1 %}{% assign locksmith_b785_forloop__index0 = locksmith_b785_forloop__index0 | plus: 1 %}{% endif %}{% if locksmith_b785_forloop__index == 1 %}{% assign locksmith_b785_forloop__first = true %}{% else %}{% assign locksmith_b785_forloop__first = false %}{% endif %}{% if locksmith_b785_forloop__index == locksmith_b785_forloop__size %}{% assign locksmith_b785_forloop__last = true %}{% else %}{% assign locksmith_b785_forloop__last = false %}{% endif %}{% assign locksmith_b785_forloop__rindex = locksmith_b785_forloop__size | minus: locksmith_b785_forloop__index | minus: 1 %}{% assign locksmith_b785_forloop__rindex0 = locksmith_b785_forloop__size | minus: locksmith_b785_forloop__index0 | minus: 1 %}{% else %}{% continue %}{% endif -%}
-            {%- comment %}</locksmith:8eba>{% endcomment -%}
             {%- assign collection = block.settings.collection -%}
 
-            <a href="{{ block.settings.link | default: collection.url | default: '#' }}" class="collection-item" data-collection-index="{{ locksmith_b785_forloop__index0 }}" {{ block.shopify_attributes }}>
+            <a href="{{ block.settings.link | default: collection.url | default: '#' }}" class="collection-item" data-collection-index="{{ forloop.index0 }}" {{ block.shopify_attributes }}>
               {%- unless collection == blank -%}
                 {%- assign collection_image = block.settings.image | default: collection.image | default: collection.products.first.featured_image -%}
                 {%- if collection_image.alt != blank -%}

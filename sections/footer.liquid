@@ -38,9 +38,6 @@
                       <div class="footer__collapsible-content">
                         <ul class="footer__linklist list--unstyled" role="list">
                           {%- for link in menu.links -%}
-                            {%- comment %}<locksmith:0887>{% endcomment -%}
-                              {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: link, subject_parent: menu, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
-                            {%- comment %}</locksmith:0887>{% endcomment -%}
                             <li>
                               <a href="{{ link.url }}" class="footer__link-item link">{{ link.title }}</a>
                             </li>

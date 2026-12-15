@@ -90,18 +90,12 @@
             <nav class="nav-bar nav--{{section.settings.desktop_navigation_layout}}">
               <div class="nav-bar__inner">
                 <ul class="nav-bar__linklist list--unstyled" data-type="menu" role="list">
-                  {%- comment %}<locksmith:7fb6>{% endcomment -%}
-                    {%- assign locksmith_efef_forloop__size = 0 %}{%- for link in navigation_menu.links -%}{% capture var %}{% render 'locksmith-variables', scope: 'subject', subject: link, subject_parent: navigation_menu, variable: 'transparent' %}{% endcapture %}{% if var == 'true' %}{% assign locksmith_efef_forloop__size = locksmith_efef_forloop__size | plus: 1 %}{% endif %}{% endfor %}{% assign locksmith_efef_forloop__index = nil -%}
-                  {%- comment %}</locksmith:7fb6>{% endcomment -%}
                   {%- for link in navigation_menu.links -%}
-                    {%- comment %}<locksmith:baaf>{% endcomment -%}
-                      {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: link, subject_parent: navigation_menu, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% if locksmith_efef_forloop__index == nil %}{% assign locksmith_efef_forloop__index = 1 %}{% assign locksmith_efef_forloop__index0 = 0 %}{% else %}{% assign locksmith_efef_forloop__index = locksmith_efef_forloop__index | plus: 1 %}{% assign locksmith_efef_forloop__index0 = locksmith_efef_forloop__index0 | plus: 1 %}{% endif %}{% if locksmith_efef_forloop__index == 1 %}{% assign locksmith_efef_forloop__first = true %}{% else %}{% assign locksmith_efef_forloop__first = false %}{% endif %}{% if locksmith_efef_forloop__index == locksmith_efef_forloop__size %}{% assign locksmith_efef_forloop__last = true %}{% else %}{% assign locksmith_efef_forloop__last = false %}{% endif %}{% assign locksmith_efef_forloop__rindex = locksmith_efef_forloop__size | minus: locksmith_efef_forloop__index | minus: 1 %}{% assign locksmith_efef_forloop__rindex0 = locksmith_efef_forloop__size | minus: locksmith_efef_forloop__index0 | minus: 1 %}{% else %}{% continue %}{% endif -%}
-                    {%- comment %}</locksmith:baaf>{% endcomment -%}
                     <li class="nav-bar__item">
                       {%- if link.links.size == 0 -%}
                         <a href="{{ link.url }}" class="nav-bar__link link" data-type="menuitem">{{ link.title }}</a>
                       {%- else -%}
-                        {%- capture index -%}desktop-menu-0-{{ locksmith_efef_forloop__index }}{%- endcapture -%}
+                        {%- capture index -%}desktop-menu-0-{{ forloop.index }}{%- endcapture -%}
       
                         <a href="{{ link.url }}" class="nav-bar__link link" data-type="menuitem" aria-expanded="false" aria-controls="{{ index }}" aria-haspopup="true">
                           {{- link.title -}}
@@ -216,9 +210,6 @@
   
                     <ul class="search-bar__menu-linklist list--unstyled" role="list">
                       {%- for link in search_menu.links -%}
-                        {%- comment %}<locksmith:4b37>{% endcomment -%}
-                          {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: link, subject_parent: search_menu, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
-                        {%- comment %}</locksmith:4b37>{% endcomment -%}
                         <li>
                           <a href="{{ link.url }}" class="search-bar__menu-link">{{ link.title }}</a>
                         </li>
@@ -384,18 +375,12 @@
         <div class="nav-bar__inner">
           <div class="container">
             <ul class="nav-bar__linklist list--unstyled" data-type="menu" role="list">
-              {%- comment %}<locksmith:3d26>{% endcomment -%}
-                {%- assign locksmith_69cd_forloop__size = 0 %}{%- for link in navigation_menu.links -%}{% capture var %}{% render 'locksmith-variables', scope: 'subject', subject: link, subject_parent: navigation_menu, variable: 'transparent' %}{% endcapture %}{% if var == 'true' %}{% assign locksmith_69cd_forloop__size = locksmith_69cd_forloop__size | plus: 1 %}{% endif %}{% endfor %}{% assign locksmith_69cd_forloop__index = nil -%}
-              {%- comment %}</locksmith:3d26>{% endcomment -%}
               {%- for link in navigation_menu.links -%}
-                {%- comment %}<locksmith:d355>{% endcomment -%}
-                  {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: link, subject_parent: navigation_menu, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% if locksmith_69cd_forloop__index == nil %}{% assign locksmith_69cd_forloop__index = 1 %}{% assign locksmith_69cd_forloop__index0 = 0 %}{% else %}{% assign locksmith_69cd_forloop__index = locksmith_69cd_forloop__index | plus: 1 %}{% assign locksmith_69cd_forloop__index0 = locksmith_69cd_forloop__index0 | plus: 1 %}{% endif %}{% if locksmith_69cd_forloop__index == 1 %}{% assign locksmith_69cd_forloop__first = true %}{% else %}{% assign locksmith_69cd_forloop__first = false %}{% endif %}{% if locksmith_69cd_forloop__index == locksmith_69cd_forloop__size %}{% assign locksmith_69cd_forloop__last = true %}{% else %}{% assign locksmith_69cd_forloop__last = false %}{% endif %}{% assign locksmith_69cd_forloop__rindex = locksmith_69cd_forloop__size | minus: locksmith_69cd_forloop__index | minus: 1 %}{% assign locksmith_69cd_forloop__rindex0 = locksmith_69cd_forloop__size | minus: locksmith_69cd_forloop__index0 | minus: 1 %}{% else %}{% continue %}{% endif -%}
-                {%- comment %}</locksmith:d355>{% endcomment -%}
                 <li class="nav-bar__item">
                   {%- if link.links.size == 0 -%}
                     <a href="{{ link.url }}" class="nav-bar__link link" data-type="menuitem">{{ link.title }}</a>
                   {%- else -%}
-                    {%- capture index -%}desktop-menu-0-{{ locksmith_69cd_forloop__index }}{%- endcapture -%}
+                    {%- capture index -%}desktop-menu-0-{{ forloop.index }}{%- endcapture -%}
   
                     <a href="{{ link.url }}" class="nav-bar__link link" data-type="menuitem" aria-expanded="false" aria-controls="{{ index }}" aria-haspopup="true">
                       {{- link.title -}}

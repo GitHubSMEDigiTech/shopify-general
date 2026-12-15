@@ -53,15 +53,9 @@
               <li class="breadcrumb__item">
                 {%- render 'icon', icon: 'filter' -%}
               </li>
-              {%- comment %}<locksmith:7060>{% endcomment -%}
-                {%- assign locksmith_7720_forloop__size = 0 %}{%- for col in product.collections -%}{% capture var %}{% render 'locksmith-variables', scope: 'subject', subject: col, subject_parent: product, variable: 'transparent' %}{% endcapture %}{% if var == 'true' %}{% assign locksmith_7720_forloop__size = locksmith_7720_forloop__size | plus: 1 %}{% endif %}{% endfor %}{% assign locksmith_7720_forloop__index = nil -%}
-              {%- comment %}</locksmith:7060>{% endcomment -%}
               {%- for col in product.collections -%}
-                {%- comment %}<locksmith:4e9a>{% endcomment -%}
-                  {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: col, subject_parent: product, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% if locksmith_7720_forloop__index == nil %}{% assign locksmith_7720_forloop__index = 1 %}{% assign locksmith_7720_forloop__index0 = 0 %}{% else %}{% assign locksmith_7720_forloop__index = locksmith_7720_forloop__index | plus: 1 %}{% assign locksmith_7720_forloop__index0 = locksmith_7720_forloop__index0 | plus: 1 %}{% endif %}{% if locksmith_7720_forloop__index == 1 %}{% assign locksmith_7720_forloop__first = true %}{% else %}{% assign locksmith_7720_forloop__first = false %}{% endif %}{% if locksmith_7720_forloop__index == locksmith_7720_forloop__size %}{% assign locksmith_7720_forloop__last = true %}{% else %}{% assign locksmith_7720_forloop__last = false %}{% endif %}{% assign locksmith_7720_forloop__rindex = locksmith_7720_forloop__size | minus: locksmith_7720_forloop__index | minus: 1 %}{% assign locksmith_7720_forloop__rindex0 = locksmith_7720_forloop__size | minus: locksmith_7720_forloop__index0 | minus: 1 %}{% else %}{% continue %}{% endif -%}
-                {%- comment %}</locksmith:4e9a>{% endcomment -%}
                 <li class="breadcrumb__item">
-                  <a class="breadcrumb__link link" href="{{ col.url }}">{{ col.title }}</a>{% unless locksmith_7720_forloop__last %}, {% endunless %}
+                  <a class="breadcrumb__link link" href="{{ col.url }}">{{ col.title }}</a>{% unless forloop.last %}, {% endunless %}
                 </li>
               {%- endfor -%}
             </ol>

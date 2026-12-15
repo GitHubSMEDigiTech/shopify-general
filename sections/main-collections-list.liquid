@@ -19,9 +19,6 @@
 
     {%- if section.settings.collections_to_show == 'all' -%}
       {%- for collection in collections -%}
-        {%- comment %}<locksmith:6296>{% endcomment -%}
-          {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: collection, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
-        {%- comment %}</locksmith:6296>{% endcomment -%}
         {%- if collection.template_suffix contains 'brand' -%}
           {%- assign has_brand_collections = true -%}
         {%- else -%}
@@ -31,9 +28,6 @@
     {%- else -%}
       {%- if section.settings.collection_linklist != blank -%}
         {%- for link in section.settings.collection_linklist.links -%}
-          {%- comment %}<locksmith:6843>{% endcomment -%}
-            {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: link, subject_parent: section.settings.collection_linklist, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
-          {%- comment %}</locksmith:6843>{% endcomment -%}
           {%- if link.type == 'collection_link' -%}
             {%- if link.object.template_suffix contains 'brand' -%}
               {%- assign has_brand_collections = true -%}
@@ -44,9 +38,6 @@
         {%- endfor -%}
       {%- else -%}
         {%- for block in section.blocks -%}
-          {%- comment %}<locksmith:f038>{% endcomment -%}
-            {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: block.settings.collection, subject_parent: section, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
-          {%- comment %}</locksmith:f038>{% endcomment -%}
           {%- assign collection = block.settings.collection -%}
 
           {%- if collection.template_suffix contains 'brand' -%}
@@ -74,9 +65,6 @@
           <div class="grid">
             {%- if section.settings.collections_to_show == 'all' -%}
               {%- for collection in collections -%}
-                {%- comment %}<locksmith:5908>{% endcomment -%}
-                  {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: collection, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
-                {%- comment %}</locksmith:5908>{% endcomment -%}
                 {%- unless collection.template_suffix contains 'brand' -%}
                   <div class="grid__cell 1/2--tablet 1/3--lap-and-up">
                     <a href="{{ collection.url }}" class="collection-block-item {% if section.settings.show_collection_overlay %}collection-block-item--overlay{% endif %}">
@@ -94,9 +82,6 @@
             {%- else -%}
               {%- if section.settings.collection_linklist != blank -%}
                 {%- for link in section.settings.collection_linklist.links -%}
-                  {%- comment %}<locksmith:e29d>{% endcomment -%}
-                    {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: link, subject_parent: section.settings.collection_linklist, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
-                  {%- comment %}</locksmith:e29d>{% endcomment -%}
                   {%- if link.type == 'collection_link' -%}
                     {%- assign collection = link.object -%}
 
@@ -117,9 +102,6 @@
                 {%- endfor -%}
               {%- else -%}
                 {%- for block in section.blocks -%}
-                  {%- comment %}<locksmith:c079>{% endcomment -%}
-                    {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: block.settings.collection, subject_parent: section, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
-                  {%- comment %}</locksmith:c079>{% endcomment -%}
                   {%- assign collection = block.settings.collection -%}
 
                   {%- unless collection.template_suffix contains 'brand' -%}
@@ -155,13 +137,7 @@
 
         <div class="quick-links">
           {%- if section.settings.collections_to_show == 'all' -%}
-            {%- comment %}<locksmith:c771>{% endcomment -%}
-              {%- assign locksmith_42f1_forloop__size = 0 %}{%- for collection in collections -%}{% capture var %}{% render 'locksmith-variables', scope: 'subject', subject: collection, variable: 'transparent' %}{% endcapture %}{% if var == 'true' %}{% assign locksmith_42f1_forloop__size = locksmith_42f1_forloop__size | plus: 1 %}{% endif %}{% endfor %}{% assign locksmith_42f1_forloop__index = nil -%}
-            {%- comment %}</locksmith:c771>{% endcomment -%}
             {%- for collection in collections -%}
-              {%- comment %}<locksmith:517a>{% endcomment -%}
-                {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: collection, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% if locksmith_42f1_forloop__index == nil %}{% assign locksmith_42f1_forloop__index = 1 %}{% assign locksmith_42f1_forloop__index0 = 0 %}{% else %}{% assign locksmith_42f1_forloop__index = locksmith_42f1_forloop__index | plus: 1 %}{% assign locksmith_42f1_forloop__index0 = locksmith_42f1_forloop__index0 | plus: 1 %}{% endif %}{% if locksmith_42f1_forloop__index == 1 %}{% assign locksmith_42f1_forloop__first = true %}{% else %}{% assign locksmith_42f1_forloop__first = false %}{% endif %}{% if locksmith_42f1_forloop__index == locksmith_42f1_forloop__size %}{% assign locksmith_42f1_forloop__last = true %}{% else %}{% assign locksmith_42f1_forloop__last = false %}{% endif %}{% assign locksmith_42f1_forloop__rindex = locksmith_42f1_forloop__size | minus: locksmith_42f1_forloop__index | minus: 1 %}{% assign locksmith_42f1_forloop__rindex0 = locksmith_42f1_forloop__size | minus: locksmith_42f1_forloop__index0 | minus: 1 %}{% else %}{% continue %}{% endif -%}
-              {%- comment %}</locksmith:517a>{% endcomment -%}
               {%- if collection.template_suffix contains 'brand' -%}
                 {%- assign collection_image = collection.image | default: collection.products.first.featured_media -%}
                 {%- assign max_height_mobile = 50 -%}
@@ -186,7 +162,7 @@
                   {%- assign max_width_desktop = 140 -%}
                 {%- endif -%}
 
-                <a id="block-{{ locksmith_42f1_forloop__index0 }}" href="{{ collection.url }}" class="quick-links__link">
+                <a id="block-{{ forloop.index0 }}" href="{{ collection.url }}" class="quick-links__link">
                   <div  class="quick-links__image-container">
                     <div class="quick-links__image-ie-fix">
                       <div class="aspect-ratio" style="padding-bottom: {{ 100.0 | divided_by: collection_image.aspect_ratio }}%">
@@ -201,12 +177,12 @@
                 </a>
 
                 <style>
-                  #block-{{ locksmith_42f1_forloop__index0 }} .quick-links__image-ie-fix {
+                  #block-{{ forloop.index0 }} .quick-links__image-ie-fix {
                     max-width: {{ max_width_mobile }}px;
                   }
 
                   @media screen and (min-width: 641px)  {
-                    #block-{{ locksmith_42f1_forloop__index0 }} .quick-links__image-ie-fix {
+                    #block-{{ forloop.index0 }} .quick-links__image-ie-fix {
                       max-width: {{ max_width_desktop }}px;
                     }
                   }
@@ -215,13 +191,7 @@
             {%- endfor -%}
           {%- else -%}
             {% if section.settings.collection_linklist != blank %}
-              {%- comment %}<locksmith:a347>{% endcomment -%}
-                {%- assign locksmith_9d53_forloop__size = 0 %}{%- for link in section.settings.collection_linklist.links -%}{% capture var %}{% render 'locksmith-variables', scope: 'subject', subject: link, subject_parent: section.settings.collection_linklist, variable: 'transparent' %}{% endcapture %}{% if var == 'true' %}{% assign locksmith_9d53_forloop__size = locksmith_9d53_forloop__size | plus: 1 %}{% endif %}{% endfor %}{% assign locksmith_9d53_forloop__index = nil -%}
-              {%- comment %}</locksmith:a347>{% endcomment -%}
               {%- for link in section.settings.collection_linklist.links -%}
-                {%- comment %}<locksmith:7168>{% endcomment -%}
-                  {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: link, subject_parent: section.settings.collection_linklist, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% if locksmith_9d53_forloop__index == nil %}{% assign locksmith_9d53_forloop__index = 1 %}{% assign locksmith_9d53_forloop__index0 = 0 %}{% else %}{% assign locksmith_9d53_forloop__index = locksmith_9d53_forloop__index | plus: 1 %}{% assign locksmith_9d53_forloop__index0 = locksmith_9d53_forloop__index0 | plus: 1 %}{% endif %}{% if locksmith_9d53_forloop__index == 1 %}{% assign locksmith_9d53_forloop__first = true %}{% else %}{% assign locksmith_9d53_forloop__first = false %}{% endif %}{% if locksmith_9d53_forloop__index == locksmith_9d53_forloop__size %}{% assign locksmith_9d53_forloop__last = true %}{% else %}{% assign locksmith_9d53_forloop__last = false %}{% endif %}{% assign locksmith_9d53_forloop__rindex = locksmith_9d53_forloop__size | minus: locksmith_9d53_forloop__index | minus: 1 %}{% assign locksmith_9d53_forloop__rindex0 = locksmith_9d53_forloop__size | minus: locksmith_9d53_forloop__index0 | minus: 1 %}{% else %}{% continue %}{% endif -%}
-                {%- comment %}</locksmith:7168>{% endcomment -%}
                 {%- if link.type == 'collection_link' -%}
                   {%- assign collection = link.object -%}
 
@@ -249,7 +219,7 @@
                       {%- assign max_width_desktop = 140 -%}
                     {%- endif -%}
 
-                    <a id="block-{{ locksmith_9d53_forloop__index0 }}" href="{{ collection.url }}" class="quick-links__link">
+                    <a id="block-{{ forloop.index0 }}" href="{{ collection.url }}" class="quick-links__link">
                       <div  class="quick-links__image-container">
                         <div class="quick-links__image-ie-fix">
                           <div class="aspect-ratio" style="padding-bottom: {{ 100.0 | divided_by: collection_image.aspect_ratio }}%">
@@ -264,12 +234,12 @@
                     </a>
 
                     <style>
-                      #block-{{ locksmith_9d53_forloop__index0 }} .quick-links__image-ie-fix {
+                      #block-{{ forloop.index0 }} .quick-links__image-ie-fix {
                         max-width: {{ max_width_mobile }}px;
                       }
 
                       @media screen and (min-width: 641px)  {
-                        #block-{{ locksmith_9d53_forloop__index0 }} .quick-links__image-ie-fix {
+                        #block-{{ forloop.index0 }} .quick-links__image-ie-fix {
                           max-width: {{ max_width_desktop }}px;
                         }
                       }
@@ -279,9 +249,6 @@
               {%- endfor -%}
             {%- else -%}
               {%- for block in section.blocks -%}
-                {%- comment %}<locksmith:56a4>{% endcomment -%}
-                  {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: block.settings.collection, subject_parent: section, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
-                {%- comment %}</locksmith:56a4>{% endcomment -%}
                 {%- assign collection = block.settings.collection -%}
 
                 {%- if collection.template_suffix contains 'brand' -%}

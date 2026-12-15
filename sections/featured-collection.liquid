@@ -32,13 +32,7 @@
           {%- assign use_placeholder = false -%}
         {%- endif -%}
 
-        {%- comment %}<locksmith:9273>{% endcomment -%}
-          {%- assign locksmith_5e69_forloop__size = 0 %}{%- for product in products limit: section.settings.products_count -%}{% capture var %}{% render 'locksmith-variables', scope: 'subject', subject: product, variable: 'transparent' %}{% endcapture %}{% if var == 'true' %}{% assign locksmith_5e69_forloop__size = locksmith_5e69_forloop__size | plus: 1 %}{% endif %}{% endfor %}{% assign locksmith_5e69_forloop__index = nil -%}
-        {%- comment %}</locksmith:9273>{% endcomment -%}
         {%- for product in products limit: section.settings.products_count -%}
-          {%- comment %}<locksmith:2c13>{% endcomment -%}
-            {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: product, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% if locksmith_5e69_forloop__index == nil %}{% assign locksmith_5e69_forloop__index = 1 %}{% assign locksmith_5e69_forloop__index0 = 0 %}{% else %}{% assign locksmith_5e69_forloop__index = locksmith_5e69_forloop__index | plus: 1 %}{% assign locksmith_5e69_forloop__index0 = locksmith_5e69_forloop__index0 | plus: 1 %}{% endif %}{% if locksmith_5e69_forloop__index == 1 %}{% assign locksmith_5e69_forloop__first = true %}{% else %}{% assign locksmith_5e69_forloop__first = false %}{% endif %}{% if locksmith_5e69_forloop__index == locksmith_5e69_forloop__size %}{% assign locksmith_5e69_forloop__last = true %}{% else %}{% assign locksmith_5e69_forloop__last = false %}{% endif %}{% assign locksmith_5e69_forloop__rindex = locksmith_5e69_forloop__size | minus: locksmith_5e69_forloop__index | minus: 1 %}{% assign locksmith_5e69_forloop__rindex0 = locksmith_5e69_forloop__size | minus: locksmith_5e69_forloop__index0 | minus: 1 %}{% else %}{% continue %}{% endif -%}
-          {%- comment %}</locksmith:2c13>{% endcomment -%}
           {%- if section.settings.layout == 'vertical' -%}
             {%- assign products_per_row = section.settings.products_count | at_most: 6 -%}
 
@@ -60,12 +54,12 @@
               {%- include 'product-item', product: product, horizontal: true, grid_classes: '1/2--tablet 1/3--lap-and-up', show_add_to_cart: false -%}
             {%- endif -%}
           {%- else -%}
-            {%- assign mod = locksmith_5e69_forloop__index0 | modulo: 3 -%}
+            {%- assign mod = forloop.index0 | modulo: 3 -%}
 
             {%- if mod == 0 -%}
               <div class="product-list__column product-list__column--highlight">
             {%- elsif mod == 1 -%}
-              <div class="product-list__column {% if locksmith_5e69_forloop__last %}product-list__column--shrink{% endif %}">
+              <div class="product-list__column {% if forloop.last %}product-list__column--shrink{% endif %}">
             {%- endif -%}
 
             {%- if mod == 0 -%}
@@ -82,7 +76,7 @@
               {%- endif -%}
             {%- endif -%}
 
-            {%- if mod == 0 or mod == 2 or locksmith_5e69_forloop__last -%}
+            {%- if mod == 0 or mod == 2 or forloop.last -%}
               </div>
             {%- endif -%}
           {%- endif -%}

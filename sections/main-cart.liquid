@@ -499,9 +499,6 @@
                   {%- assign upsell_products_count = 0 -%}
 
                   {%- for product in upsell_collection.products -%}
-                    {%- comment %}<locksmith:e3e0>{% endcomment -%}
-                      {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: product, subject_parent: upsell_collection, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
-                    {%- comment %}</locksmith:e3e0>{% endcomment -%}
                     {%- unless product.available -%}
                       {%- continue -%}
                     {%- endunless -%}

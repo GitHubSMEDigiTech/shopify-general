@@ -267,9 +267,6 @@
 
                     <ul class="blog-sidebar__linklist" role="list">
                       {%- for link in menu.links -%}
-                        {%- comment %}<locksmith:2c41>{% endcomment -%}
-                          {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: link, subject_parent: menu, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
-                        {%- comment %}</locksmith:2c41>{% endcomment -%}
                         <li class="blog-sidebar__link-item">
                           <a href="{{ link.url }}" class="text--strong link">{{ link.title }}</a>
                         </li>
