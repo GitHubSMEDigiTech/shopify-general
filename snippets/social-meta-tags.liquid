@@ -14,87 +14,105 @@ Validate your Pinterest rich pins
 {%- endcomment -%}
 
 {%- if request.page_type == 'product' -%}
-  {%- comment %}<locksmith:10c6>{% endcomment -%}
+  {%- comment %}<locksmith:e57d>{% endcomment -%}
     {%- capture var %}{% render 'locksmith-variables', variable: 'transparent', hiding_scope: 'resource' %}{% endcapture %}{% if var == 'true' %}<meta property="og:type" content="product">{% endif -%}
     {%- comment %}original: <meta property="og:type" content="product">{%- endcomment %}
-  {%- comment %}</locksmith:10c6>{% endcomment -%}
-  {%- comment %}<locksmith:671e>{% endcomment -%}
+  {%- comment %}</locksmith:e57d>{% endcomment -%}
+  {%- comment %}<locksmith:0219>{% endcomment -%}
     {%- capture var %}{% render 'locksmith-variables', variable: 'transparent', hiding_scope: 'resource' %}{% endcapture %}{% if var == 'true' %}<meta property="og:title" content="{{ product.title | strip_html | escape }}">{% endif -%}
     {%- comment %}original: <meta property="og:title" content="{{ product.title | strip_html | escape }}">{%- endcomment %}
-  {%- comment %}</locksmith:671e>{% endcomment -%}
+  {%- comment %}</locksmith:0219>{% endcomment -%}
 
   {%- if product.featured_media -%}
-    {%- comment %}<locksmith:75c2>{% endcomment -%}
-      {%- capture var %}{% render 'locksmith-variables', variable: 'transparent', hiding_scope: 'resource' %}{% endcapture %}{% if var == 'true' %}<meta property="og:image" content="http:{{ product.featured_media | image_url }}">{% endif -%}
+    {%- comment %}<locksmith:8b0c>{% endcomment -%}
+      {%- capture var %}{% render 'locksmith-variables', variable: 'transparent', hiding_scope: 'resource' %}{% endcapture %}{% if var == 'true' %}<meta property="og:image" content="http:{{ product.featured_media | image_url }}">{% else %}<meta property="og:image" content="">{% endif -%}
       {%- comment %}original: <meta property="og:image" content="http:{{ product.featured_media | image_url }}">{%- endcomment %}
-    {%- comment %}</locksmith:75c2>{% endcomment -%}
-    {%- comment %}<locksmith:b5f7>{% endcomment -%}
+    {%- comment %}</locksmith:8b0c>{% endcomment -%}
+    {%- comment %}<locksmith:a192>{% endcomment -%}
       {%- capture var %}{% render 'locksmith-variables', variable: 'transparent', hiding_scope: 'resource' %}{% endcapture %}{% if var == 'true' %}<meta property="og:image:secure_url" content="https:{{ product.featured_media | image_url }}">{% endif -%}
       {%- comment %}original: <meta property="og:image:secure_url" content="https:{{ product.featured_media | image_url }}">{%- endcomment %}
-    {%- comment %}</locksmith:b5f7>{% endcomment -%}
-    <meta property="og:image:width" content="{{ product.featured_media.width }}">
-    <meta property="og:image:height" content="{{ product.featured_media.height }}">
+    {%- comment %}</locksmith:a192>{% endcomment -%}
+    {%- comment %}<locksmith:10a2>{% endcomment -%}
+      {%- capture var %}{% render 'locksmith-variables', variable: 'transparent', hiding_scope: 'resource' %}{% endcapture %}{% if var == 'true' %}<meta property="og:image:width" content="{{ product.featured_media.width }}">{% endif -%}
+      {%- comment %}original: <meta property="og:image:width" content="{{ product.featured_media.width }}">{%- endcomment %}
+    {%- comment %}</locksmith:10a2>{% endcomment -%}
+    {%- comment %}<locksmith:1648>{% endcomment -%}
+      {%- capture var %}{% render 'locksmith-variables', variable: 'transparent', hiding_scope: 'resource' %}{% endcapture %}{% if var == 'true' %}<meta property="og:image:height" content="{{ product.featured_media.height }}">{% endif -%}
+      {%- comment %}original: <meta property="og:image:height" content="{{ product.featured_media.height }}">{%- endcomment %}
+    {%- comment %}</locksmith:1648>{% endcomment -%}
   {%- endif -%}
 
   <meta property="product:price:amount" content="{{ product.selected_or_first_available_variant.price | money_without_currency | strip_html | escape }}">
   <meta property="product:price:currency" content="{{ cart.currency.iso_code }}">
 {%- elsif request.page_type == 'article' -%}
-  {%- comment %}<locksmith:4132>{% endcomment -%}
+  {%- comment %}<locksmith:a4ad>{% endcomment -%}
     {%- capture var %}{% render 'locksmith-variables', variable: 'transparent', hiding_scope: 'resource' %}{% endcapture %}{% if var == 'true' %}<meta property="og:type" content="article">{% endif -%}
     {%- comment %}original: <meta property="og:type" content="article">{%- endcomment %}
-  {%- comment %}</locksmith:4132>{% endcomment -%}
-  {%- comment %}<locksmith:2440>{% endcomment -%}
+  {%- comment %}</locksmith:a4ad>{% endcomment -%}
+  {%- comment %}<locksmith:e511>{% endcomment -%}
     {%- capture var %}{% render 'locksmith-variables', variable: 'transparent', hiding_scope: 'resource' %}{% endcapture %}{% if var == 'true' %}<meta property="og:title" content="{{ article.title | strip_html | escape }}">{% endif -%}
     {%- comment %}original: <meta property="og:title" content="{{ article.title | strip_html | escape }}">{%- endcomment %}
-  {%- comment %}</locksmith:2440>{% endcomment -%}
+  {%- comment %}</locksmith:e511>{% endcomment -%}
 
   {%- if article.image -%}
-    {%- comment %}<locksmith:4969>{% endcomment -%}
-      {%- capture var %}{% render 'locksmith-variables', variable: 'transparent', hiding_scope: 'resource' %}{% endcapture %}{% if var == 'true' %}<meta property="og:image" content="http:{{ article.image | image_url }}">{% endif -%}
+    {%- comment %}<locksmith:ddc4>{% endcomment -%}
+      {%- capture var %}{% render 'locksmith-variables', variable: 'transparent', hiding_scope: 'resource' %}{% endcapture %}{% if var == 'true' %}<meta property="og:image" content="http:{{ article.image | image_url }}">{% else %}<meta property="og:image" content="">{% endif -%}
       {%- comment %}original: <meta property="og:image" content="http:{{ article.image | image_url }}">{%- endcomment %}
-    {%- comment %}</locksmith:4969>{% endcomment -%}
-    {%- comment %}<locksmith:bfe1>{% endcomment -%}
+    {%- comment %}</locksmith:ddc4>{% endcomment -%}
+    {%- comment %}<locksmith:6960>{% endcomment -%}
       {%- capture var %}{% render 'locksmith-variables', variable: 'transparent', hiding_scope: 'resource' %}{% endcapture %}{% if var == 'true' %}<meta property="og:image:secure_url" content="https:{{ article.image | image_url }}">{% endif -%}
       {%- comment %}original: <meta property="og:image:secure_url" content="https:{{ article.image | image_url }}">{%- endcomment %}
-    {%- comment %}</locksmith:bfe1>{% endcomment -%}
-    <meta property="og:image:width" content="{{ article.image.width }}">
-    <meta property="og:image:height" content="{{ article.image.height }}">
+    {%- comment %}</locksmith:6960>{% endcomment -%}
+    {%- comment %}<locksmith:6724>{% endcomment -%}
+      {%- capture var %}{% render 'locksmith-variables', variable: 'transparent', hiding_scope: 'resource' %}{% endcapture %}{% if var == 'true' %}<meta property="og:image:width" content="{{ article.image.width }}">{% endif -%}
+      {%- comment %}original: <meta property="og:image:width" content="{{ article.image.width }}">{%- endcomment %}
+    {%- comment %}</locksmith:6724>{% endcomment -%}
+    {%- comment %}<locksmith:13a7>{% endcomment -%}
+      {%- capture var %}{% render 'locksmith-variables', variable: 'transparent', hiding_scope: 'resource' %}{% endcapture %}{% if var == 'true' %}<meta property="og:image:height" content="{{ article.image.height }}">{% endif -%}
+      {%- comment %}original: <meta property="og:image:height" content="{{ article.image.height }}">{%- endcomment %}
+    {%- comment %}</locksmith:13a7>{% endcomment -%}
   {%- endif -%}
 {%- elsif request.page_type == 'collection' -%}
-  {%- comment %}<locksmith:16cc>{% endcomment -%}
+  {%- comment %}<locksmith:9548>{% endcomment -%}
     {%- capture var %}{% render 'locksmith-variables', variable: 'transparent', hiding_scope: 'resource' %}{% endcapture %}{% if var == 'true' %}<meta property="og:type" content="website">{% endif -%}
     {%- comment %}original: <meta property="og:type" content="website">{%- endcomment %}
-  {%- comment %}</locksmith:16cc>{% endcomment -%}
-  {%- comment %}<locksmith:cfb7>{% endcomment -%}
+  {%- comment %}</locksmith:9548>{% endcomment -%}
+  {%- comment %}<locksmith:4abc>{% endcomment -%}
     {%- capture var %}{% render 'locksmith-variables', variable: 'transparent', hiding_scope: 'resource' %}{% endcapture %}{% if var == 'true' %}<meta property="og:title" content="{{ collection.title | strip_html | escape }}">{% endif -%}
     {%- comment %}original: <meta property="og:title" content="{{ collection.title | strip_html | escape }}">{%- endcomment %}
-  {%- comment %}</locksmith:cfb7>{% endcomment -%}
-  {%- comment %}<locksmith:de51>{% endcomment -%}
-    {%- capture var %}{% render 'locksmith-variables', variable: 'transparent', hiding_scope: 'resource' %}{% endcapture %}{% if var == 'true' %}<meta property="og:image" content="http:{{ collection.image | default: collection.products.first.featured_media | image_url }}">{% endif -%}
+  {%- comment %}</locksmith:4abc>{% endcomment -%}
+  {%- comment %}<locksmith:5a2f>{% endcomment -%}
+    {%- capture var %}{% render 'locksmith-variables', variable: 'transparent', hiding_scope: 'resource' %}{% endcapture %}{% if var == 'true' %}<meta property="og:image" content="http:{{ collection.image | default: collection.products.first.featured_media | image_url }}">{% else %}<meta property="og:image" content="">{% endif -%}
     {%- comment %}original: <meta property="og:image" content="http:{{ collection.image | default: collection.products.first.featured_media | image_url }}">{%- endcomment %}
-  {%- comment %}</locksmith:de51>{% endcomment -%}
-  {%- comment %}<locksmith:b87d>{% endcomment -%}
+  {%- comment %}</locksmith:5a2f>{% endcomment -%}
+  {%- comment %}<locksmith:1f61>{% endcomment -%}
     {%- capture var %}{% render 'locksmith-variables', variable: 'transparent', hiding_scope: 'resource' %}{% endcapture %}{% if var == 'true' %}<meta property="og:image:secure_url" content="https:{{ collection.image | default: collection.products.first.featured_media | image_url }}">{% endif -%}
     {%- comment %}original: <meta property="og:image:secure_url" content="https:{{ collection.image | default: collection.products.first.featured_media | image_url }}">{%- endcomment %}
-  {%- comment %}</locksmith:b87d>{% endcomment -%}
-  <meta property="og:image:width" content="{{ collection.products.first.featured_media.width }}">
-  <meta property="og:image:height" content="{{ collection.products.first.featured_media.height }}">
+  {%- comment %}</locksmith:1f61>{% endcomment -%}
+  {%- comment %}<locksmith:e81c>{% endcomment -%}
+    {%- capture var %}{% render 'locksmith-variables', variable: 'transparent', hiding_scope: 'resource' %}{% endcapture %}{% if var == 'true' %}<meta property="og:image:width" content="{{ collection.products.first.featured_media.width }}">{% endif -%}
+    {%- comment %}original: <meta property="og:image:width" content="{{ collection.products.first.featured_media.width }}">{%- endcomment %}
+  {%- comment %}</locksmith:e81c>{% endcomment -%}
+  {%- comment %}<locksmith:9202>{% endcomment -%}
+    {%- capture var %}{% render 'locksmith-variables', variable: 'transparent', hiding_scope: 'resource' %}{% endcapture %}{% if var == 'true' %}<meta property="og:image:height" content="{{ collection.products.first.featured_media.height }}">{% endif -%}
+    {%- comment %}original: <meta property="og:image:height" content="{{ collection.products.first.featured_media.height }}">{%- endcomment %}
+  {%- comment %}</locksmith:9202>{% endcomment -%}
 {%- else -%}
-  {%- comment %}<locksmith:9b4b>{% endcomment -%}
+  {%- comment %}<locksmith:ee6e>{% endcomment -%}
     {%- capture var %}{% render 'locksmith-variables', variable: 'transparent', hiding_scope: 'resource' %}{% endcapture %}{% if var == 'true' %}<meta property="og:type" content="website">{% endif -%}
     {%- comment %}original: <meta property="og:type" content="website">{%- endcomment %}
-  {%- comment %}</locksmith:9b4b>{% endcomment -%}
-  {%- comment %}<locksmith:91f8>{% endcomment -%}
+  {%- comment %}</locksmith:ee6e>{% endcomment -%}
+  {%- comment %}<locksmith:3dce>{% endcomment -%}
     {%- capture var %}{% render 'locksmith-variables', variable: 'transparent', hiding_scope: 'resource' %}{% endcapture %}{% if var == 'true' %}<meta property="og:title" content="{{ page_title | escape }}">{% endif -%}
     {%- comment %}original: <meta property="og:title" content="{{ page_title | escape }}">{%- endcomment %}
-  {%- comment %}</locksmith:91f8>{% endcomment -%}
+  {%- comment %}</locksmith:3dce>{% endcomment -%}
 {%- endif -%}
 
 {%- if page_description -%}
-  {%- comment %}<locksmith:7aba>{% endcomment -%}
+  {%- comment %}<locksmith:79af>{% endcomment -%}
     {%- capture var %}{% render 'locksmith-variables', variable: 'transparent', hiding_scope: 'resource' %}{% endcapture %}{% if var == 'true' %}<meta property="og:description" content="{{ page_description | escape }}">{% endif -%}
     {%- comment %}original: <meta property="og:description" content="{{ page_description | escape }}">{%- endcomment %}
-  {%- comment %}</locksmith:7aba>{% endcomment -%}
+  {%- comment %}</locksmith:79af>{% endcomment -%}
 {%- endif -%}
 
 <meta property="og:url" content="{{ canonical_url }}">
@@ -113,54 +131,54 @@ More information:
 
 <meta name="twitter:card" content="summary">
 {%- if request.page_type == 'product' -%}
-  {%- comment %}<locksmith:81a4>{% endcomment -%}
+  {%- comment %}<locksmith:7af9>{% endcomment -%}
     {%- capture var %}{% render 'locksmith-variables', variable: 'transparent', hiding_scope: 'resource' %}{% endcapture %}{% if var == 'true' %}<meta name="twitter:title" content="{{ product.title | escape }}">{% endif -%}
     {%- comment %}original: <meta name="twitter:title" content="{{ product.title | escape }}">{%- endcomment %}
-  {%- comment %}</locksmith:81a4>{% endcomment -%}
-  {%- comment %}<locksmith:bdc5>{% endcomment -%}
+  {%- comment %}</locksmith:7af9>{% endcomment -%}
+  {%- comment %}<locksmith:66dd>{% endcomment -%}
     {%- capture var %}{% render 'locksmith-variables', variable: 'transparent', hiding_scope: 'resource' %}{% endcapture %}{% if var == 'true' %}<meta name="twitter:description" content="{{ product.description | strip_html | truncatewords: 140, '' | escape }}">{% endif -%}
     {%- comment %}original: <meta name="twitter:description" content="{{ product.description | strip_html | truncatewords: 140, '' | escape }}">{%- endcomment %}
-  {%- comment %}</locksmith:bdc5>{% endcomment -%}
-  {%- comment %}<locksmith:6474>{% endcomment -%}
+  {%- comment %}</locksmith:66dd>{% endcomment -%}
+  {%- comment %}<locksmith:ff79>{% endcomment -%}
     {%- capture var %}{% render 'locksmith-variables', variable: 'transparent', hiding_scope: 'resource' %}{% endcapture %}{% if var == 'true' %}<meta name="twitter:image" content="https:{{ product.featured_media | image_url: width: 600, height: 600, crop: 'center' }}">{% endif -%}
     {%- comment %}original: <meta name="twitter:image" content="https:{{ product.featured_media | image_url: width: 600, height: 600, crop: 'center' }}">{%- endcomment %}
-  {%- comment %}</locksmith:6474>{% endcomment -%}
+  {%- comment %}</locksmith:ff79>{% endcomment -%}
 {%- elsif request.page_type == 'article' -%}
-  {%- comment %}<locksmith:058f>{% endcomment -%}
+  {%- comment %}<locksmith:4feb>{% endcomment -%}
     {%- capture var %}{% render 'locksmith-variables', variable: 'transparent', hiding_scope: 'resource' %}{% endcapture %}{% if var == 'true' %}<meta name="twitter:title" content="{{ article.title }}">{% endif -%}
     {%- comment %}original: <meta name="twitter:title" content="{{ article.title }}">{%- endcomment %}
-  {%- comment %}</locksmith:058f>{% endcomment -%}
-  {%- comment %}<locksmith:a5dd>{% endcomment -%}
+  {%- comment %}</locksmith:4feb>{% endcomment -%}
+  {%- comment %}<locksmith:2fbe>{% endcomment -%}
     {%- capture var %}{% render 'locksmith-variables', variable: 'transparent', hiding_scope: 'resource' %}{% endcapture %}{% if var == 'true' %}<meta name="twitter:description" content="{{ article.excerpt_or_content | strip_html | truncatewords: 140, '' | escape }}">{% endif -%}
     {%- comment %}original: <meta name="twitter:description" content="{{ article.excerpt_or_content | strip_html | truncatewords: 140, '' | escape }}">{%- endcomment %}
-  {%- comment %}</locksmith:a5dd>{% endcomment -%}
+  {%- comment %}</locksmith:2fbe>{% endcomment -%}
 
   {%- if article.image -%}
-    {%- comment %}<locksmith:e4b3>{% endcomment -%}
+    {%- comment %}<locksmith:7259>{% endcomment -%}
       {%- capture var %}{% render 'locksmith-variables', variable: 'transparent', hiding_scope: 'resource' %}{% endcapture %}{% if var == 'true' %}<meta name="twitter:image" content="https:{{ article.image | image_url: width: 600, height: 600, crop: 'center' }}">{% endif -%}
       {%- comment %}original: <meta name="twitter:image" content="https:{{ article.image | image_url: width: 600, height: 600, crop: 'center' }}">{%- endcomment %}
-    {%- comment %}</locksmith:e4b3>{% endcomment -%}
+    {%- comment %}</locksmith:7259>{% endcomment -%}
   {%- endif -%}
 {%- elsif request.page_type == 'collection' -%}
-  {%- comment %}<locksmith:e487>{% endcomment -%}
+  {%- comment %}<locksmith:e9d8>{% endcomment -%}
     {%- capture var %}{% render 'locksmith-variables', variable: 'transparent', hiding_scope: 'resource' %}{% endcapture %}{% if var == 'true' %}<meta name="twitter:title" content="{{ collection.title }}">{% endif -%}
     {%- comment %}original: <meta name="twitter:title" content="{{ collection.title }}">{%- endcomment %}
-  {%- comment %}</locksmith:e487>{% endcomment -%}
-  {%- comment %}<locksmith:4e32>{% endcomment -%}
+  {%- comment %}</locksmith:e9d8>{% endcomment -%}
+  {%- comment %}<locksmith:47c6>{% endcomment -%}
     {%- capture var %}{% render 'locksmith-variables', variable: 'transparent', hiding_scope: 'resource' %}{% endcapture %}{% if var == 'true' %}<meta name="twitter:description" content="{{ collection.description | strip_html | truncatewords: 140, '' | escape }}">{% endif -%}
     {%- comment %}original: <meta name="twitter:description" content="{{ collection.description | strip_html | truncatewords: 140, '' | escape }}">{%- endcomment %}
-  {%- comment %}</locksmith:4e32>{% endcomment -%}
-  {%- comment %}<locksmith:324d>{% endcomment -%}
+  {%- comment %}</locksmith:47c6>{% endcomment -%}
+  {%- comment %}<locksmith:8143>{% endcomment -%}
     {%- capture var %}{% render 'locksmith-variables', variable: 'transparent', hiding_scope: 'resource' %}{% endcapture %}{% if var == 'true' %}<meta name="twitter:image" content="https:{{ collection.image | default: collection.products.first.featured_image | image_url: width: 600, height: 600, crop: 'center' }}">{% endif -%}
     {%- comment %}original: <meta name="twitter:image" content="https:{{ collection.image | default: collection.products.first.featured_image | image_url: width: 600, height: 600, crop: 'center' }}">{%- endcomment %}
-  {%- comment %}</locksmith:324d>{% endcomment -%}
+  {%- comment %}</locksmith:8143>{% endcomment -%}
 {%- else -%}
-  {%- comment %}<locksmith:8ff2>{% endcomment -%}
+  {%- comment %}<locksmith:a905>{% endcomment -%}
     {%- capture var %}{% render 'locksmith-variables', variable: 'transparent', hiding_scope: 'resource' %}{% endcapture %}{% if var == 'true' %}<meta name="twitter:title" content="{{ page_title | escape }}">{% endif -%}
     {%- comment %}original: <meta name="twitter:title" content="{{ page_title | escape }}">{%- endcomment %}
-  {%- comment %}</locksmith:8ff2>{% endcomment -%}
-  {%- comment %}<locksmith:4c15>{% endcomment -%}
+  {%- comment %}</locksmith:a905>{% endcomment -%}
+  {%- comment %}<locksmith:9121>{% endcomment -%}
     {%- capture var %}{% render 'locksmith-variables', variable: 'transparent', hiding_scope: 'resource' %}{% endcapture %}{% if var == 'true' %}<meta name="twitter:description" content="{{ page_description | default: page_title | escape }}">{% endif -%}
     {%- comment %}original: <meta name="twitter:description" content="{{ page_description | default: page_title | escape }}">{%- endcomment %}
-  {%- comment %}</locksmith:4c15>{% endcomment -%}
+  {%- comment %}</locksmith:9121>{% endcomment -%}
 {%- endif -%}
