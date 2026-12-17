@@ -713,6 +713,7 @@
       "block_order": [
         "image_kbVHp8"
       ],
+      "disabled": true,
       "name": "Slideshow",
       "settings": {
         "edge_to_edge": true,
@@ -741,7 +742,7 @@
         "btn_txt": "Iscriviti",
         "background": "#000000",
         "text": "#ffffff",
-        "image": "shopify://shop_images/Txt-Iscriviti-alla-Newsletter.png"
+        "image": "shopify://shop_images/Desktop_e4d1ae45-3a2e-461b-878d-95ba86b62758.png"
       }
     },
     "rich_text_zKVnLa": {
