@@ -12,22 +12,6 @@
     "slideshow_dwDbqU": {
       "type": "slideshow",
       "blocks": {
-        "image_MnL9PM": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/Queen_2160x720_Acquista_Ora_91ca5463-9c3b-43e0-8217-5c4b912bad9d.jpg",
-            "show_overlay": false,
-            "overlay_opacity": 30,
-            "text_color": "#ffffff",
-            "title": "",
-            "content": "",
-            "content_position": "middle_center",
-            "button_background": "#ffffff",
-            "button_text_color": "#000000",
-            "button_text": "",
-            "link": "shopify://collections/queen"
-          }
-        },
         "image_kPHfrx": {
           "type": "image",
           "settings": {
@@ -43,6 +27,22 @@
             "button_text_color": "#000000",
             "button_text": "",
             "link": "shopify://collections/pink-floyd"
+          }
+        },
+        "image_MnL9PM": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Queen_2160x720_Acquista_Ora_91ca5463-9c3b-43e0-8217-5c4b912bad9d.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 30,
+            "text_color": "#ffffff",
+            "title": "",
+            "content": "",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "button_text": "",
+            "link": "shopify://collections/queen"
           }
         },
         "image_y4rUTD": {
@@ -160,8 +160,8 @@
         }
       },
       "block_order": [
-        "image_MnL9PM",
         "image_kPHfrx",
+        "image_MnL9PM",
         "image_y4rUTD",
         "image_iB69qe",
         "image_PBTAAN",
