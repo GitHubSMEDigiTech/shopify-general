@@ -612,29 +612,10 @@
             "button_text": "Scopri",
             "button_link": "shopify://collections/colonne-sonore"
           }
-        },
-        "item_Ua7X6D": {
-          "type": "item",
-          "settings": {
-            "image": "shopify://shop_images/caroselloimmagine.png",
-            "show_overlay": true,
-            "overlay_opacity": 26,
-            "stretch_image": false,
-            "background": "#ffffff",
-            "text_color": "#ffffff",
-            "title": "CAROSELLO RECORDS",
-            "content": "",
-            "content_position": "top_left",
-            "button_background": "#8f8425",
-            "button_text_color": "#ffffff",
-            "button_text": "Scopri",
-            "button_link": "shopify://collections/carosello"
-          }
         }
       },
       "block_order": [
-        "item_n8BaRz",
-        "item_Ua7X6D"
+        "item_n8BaRz"
       ],
       "settings": {
         "expand_items": true,
