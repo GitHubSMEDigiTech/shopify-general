@@ -113,7 +113,7 @@
         "list_collections": true,
         "image_size": "small",
         "enable_video_looping": false,
-        "enable_image_zoom": false,
+        "enable_image_zoom": true,
         "zoom_effect": "outside",
         "carousel_effect": "fade"
       }
